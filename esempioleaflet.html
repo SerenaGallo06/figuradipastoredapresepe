@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+	<meta charset="utf-8" />
+	
+
+	
+	<title>Leaflet Quick Start Guide - Leaflet</title>
+	
+
+	
+
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="Leaflet is a modern, lightweight open-source JavaScript library for building powerful interactive maps." />
+
+	
+
+	<link rel="icon" href="../../docs/images/favicon.svg" type="image/svg+xml" />
+
+	<link href="https://leafletjs.com/atom.xml" type="application/atom+xml" rel="alternate" title="Leaflet Dev Blog Atom Feed" />
+
+	<link rel="stylesheet" href="../../docs/css/main.css" />
+
+	<!-- Leaflet -->
+	
+	<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css" integrity="sha256-LJzbbQFquR1Trwrwy++9x2Pl6ipfBZUR8Da0GGJ8Wfo=" crossorigin=""/>
+	<script type="importmap">
+		{
+			"imports": {
+				"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"
+			},
+			"integrity": {
+				"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js": "sha256-wtAeAyJwpxq8jkj3LfBxdh3sPS3xw9kViJv+AtdXLDE="
+			}
+		}
+	</script>
+
+	
+</head>
+<body>
+<svg width="0" height="0" style="position: absolute">
+	<symbol id="icon-github" viewBox="0 0 16 16"><path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"/></symbol>
+	<symbol id="icon-x" viewBox="0 0 24 24"><path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z"/></symbol>
+	<symbol id="icon-mastodon" viewBox="0 0 74 79"><path fill-rule="evenodd" d="M73.8 17.5C72.7 9 65.3 2.3 56.5 1C55 0.8 49.4 0 36.5 0H36.4C23.4 0 20.6 0.8 19.1 1C10.6 2.3 2.8 8.3 0.9 16.9C-0 21.1 -0.1 25.8 0.1 30.1C0.3 36.3 0.4 42.4 0.9 48.6C1.3 52.6 2 56.7 2.9 60.7C4.7 68 12 74.2 19.1 76.7C26.7 79.3 34.9 79.7 42.8 77.9C43.7 77.7 44.5 77.5 45.4 77.2C47.3 76.6 49.5 75.9 51.2 74.7C51.2 74.7 51.2 74.7 51.2 74.7C51.2 74.7 51.2 74.6 51.2 74.6V68.6C51.2 68.6 51.2 68.6 51.2 68.6C51.2 68.5 51.2 68.5 51.2 68.5C51.1 68.5 51.1 68.5 51.1 68.5C51.1 68.5 51 68.5 51 68.5C46 69.7 40.8 70.3 35.7 70.3C26.7 70.3 24.3 66 23.7 64.3C23.1 62.8 22.8 61.2 22.6 59.6C22.6 59.5 22.6 59.5 22.6 59.5C22.6 59.5 22.7 59.4 22.7 59.4C22.7 59.4 22.7 59.4 22.8 59.4C22.8 59.4 22.8 59.4 22.8 59.4C27.8 60.6 32.9 61.2 38 61.2C39.2 61.2 40.4 61.2 41.6 61.2C46.7 61 52.1 60.7 57.2 59.8C57.3 59.7 57.4 59.7 57.5 59.7C65.5 58.2 73 53.4 73.8 41.2C73.8 40.8 73.9 36.2 73.9 35.7C73.9 34.1 74.5 23.8 73.8 17.5ZM61.2 27V48.1H52.9V27.6C52.9 23.3 51.1 21.1 47.4 21.1C43.4 21.1 41.4 23.7 41.4 28.9V40.1H33.1V28.9C33.1 23.7 31.1 21.1 27.1 21.1C23.5 21.1 21.6 23.3 21.6 27.6V48.1H13.3V27C13.3 22.7 14.4 19.3 16.6 16.8C18.9 14.2 21.8 12.9 25.5 12.9C29.8 12.9 33 14.6 35.2 17.9L37.3 21.3L39.4 17.9C41.5 14.6 44.7 12.9 49 12.9C52.7 12.9 55.7 14.2 58 16.8C60.2 19.3 61.3 22.7 61.2 27Z"/></symbol>
+	<symbol id="icon-discussions" viewBox="0 0 16 16"><path d="M1.75 1h8.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 10.25 10H7.061l-2.574 2.573A1.458 1.458 0 0 1 2 11.543V10h-.25A1.75 1.75 0 0 1 0 8.25v-5.5C0 1.784.784 1 1.75 1ZM1.5 2.75v5.5c0 .138.112.25.25.25h1a.75.75 0 0 1 .75.75v2.19l2.72-2.72a.749.749 0 0 1 .53-.22h3.5a.25.25 0 0 0 .25-.25v-5.5a.25.25 0 0 0-.25-.25h-8.5a.25.25 0 0 0-.25.25Zm13 2a.25.25 0 0 0-.25-.25h-.5a.75.75 0 0 1 0-1.5h.5c.966 0 1.75.784 1.75 1.75v5.5A1.75 1.75 0 0 1 14.25 12H14v1.543a1.458 1.458 0 0 1-2.487 1.03L9.22 12.28a.749.749 0 0 1 .326-1.275.749.749 0 0 1 .734.215l2.22 2.22v-2.19a.75.75 0 0 1 .75-.75h1a.25.25 0 0 0 .25-.25Z"/></symbol>
+</svg>
+
+<header>
+	<h1><a href="/"><img src="../../docs/images/logo.svg" alt="Leaflet" width="300" height="80" /></a></h1>
+</header>
+
+<nav>
+	<ul class="nav">
+		<li>
+			
+				<a href="../../index.html">Overview</a>
+			
+		</li>
+		<li>
+			
+				<a href="../../examples.html" class="active">Tutorials</a>
+			
+		</li>
+		<li>
+			
+				<a href="../../reference.html">Docs</a>
+			
+		</li>
+		<li>
+			
+				<a href="../../install.html">Install</a>
+			
+		</li>
+		<li>
+			
+				<a href="../../plugins.html">Plugins</a>
+			
+		</li>
+		<li>
+			<a href="https://github.com/Leaflet/Leaflet">GitHub</a>
+		</li>
+		<li class="nav-social">
+			<a class="nav-social-github" href="https://github.com/Leaflet/Leaflet" title="Leaflet on GitHub"><svg><use href="#icon-github"/></svg></a>
+			<a href="https://twitter.com/LeafletJS" title="Follow @LeafletJS on X"><svg><use href="#icon-x"/></svg></a>
+			<a href="https://mapstodon.space/@leaflet" title="Follow @leaflet@mapstodon.space on Mastodon"><svg><use href="#icon-mastodon"/></svg></a>
+			<a href="https://github.com/Leaflet/Leaflet/discussions" title="Ask for help in GitHub Discussions"><svg><use href="#icon-discussions"/></svg></a>
+		</li>
+	</ul>
+</nav>
+
+<main>
+	<div class="container">
+		
+<p class="tutorials-back"><a href="../../examples.html">&larr; Tutorials</a> <span class="version-label">For Leaflet 2.0 beta</span></p>
+
+<h2 id="leaflet-quick-start-guide">Leaflet Quick Start Guide</h2>
+<p>This step-by-step guide will quickly get you started on Leaflet basics, including setting up a Leaflet map, working with markers, polylines and popups, and dealing with events.</p>
+<figure class="example-frame">
+<iframe src='example.html' title='Example map'
+	style='height: 400px;'></iframe>
+<figcaption><a href='example.html'>See this example stand-alone.</a></figcaption>
+</figure><h3 id="preparing-your-page">Preparing your page</h3>
+<p>Leaflet is an <a href="https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules">ES module</a>, and the quickest way to start is to load it from a CDN. Save this page as an HTML file and open it in a browser:</p>
+<pre><code class="language-html">&lt;!<span style="color:#0550ae">DOCTYPE</span> <span style="color:#0550ae">html</span>&gt;
+&lt;<span style="color:#0550ae">html</span>&gt;
+&lt;<span style="color:#0550ae">head</span>&gt;
+	&lt;<span style="color:#0550ae">meta</span> <span style="color:#0550ae">charset</span>=<span style="color:#0a3069">"utf-8"</span>&gt;
+	&lt;<span style="color:#0550ae">meta</span> <span style="color:#0550ae">name</span>=<span style="color:#0a3069">"viewport"</span> <span style="color:#0550ae">content</span>=<span style="color:#0a3069">"width=device-width, initial-scale=1"</span>&gt;
+	&lt;<span style="color:#0550ae">link</span> <span style="color:#0550ae">rel</span>=<span style="color:#0a3069">"stylesheet"</span> <span style="color:#0550ae">href</span>=<span style="color:#0a3069">"https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.css"</span>&gt;
+	&lt;<span style="color:#0550ae">script</span> <span style="color:#0550ae">type</span>=<span style="color:#0a3069">"importmap"</span>&gt;
+		{"imports": {"leaflet": "https://cdn.jsdelivr.net/npm/leaflet@2.0.0-beta.5/dist/leaflet.js"}}
+	&lt;/<span style="color:#0550ae">script</span>&gt;
+&lt;/<span style="color:#0550ae">head</span>&gt;
+&lt;<span style="color:#0550ae">body</span>&gt;
+	&lt;<span style="color:#0550ae">div</span> <span style="color:#0550ae">id</span>=<span style="color:#0a3069">"map"</span> <span style="color:#0550ae">style</span>=<span style="color:#0a3069">"height: 400px"</span>&gt;&lt;/<span style="color:#0550ae">div</span>&gt;
+	&lt;<span style="color:#0550ae">script</span> <span style="color:#0550ae">type</span>=<span style="color:#0a3069">"module"</span>&gt;
+		<span style="color:#cf222e">import</span> {<span style="color:#953800">LeafletMap</span>, <span style="color:#953800">TileLayer</span>} <span style="color:#cf222e">from</span> <span style="color:#0a3069">'leaflet'</span>;
+		<span style="color:#6e7781">//</span><span style="color:#59636e"> the map code goes here</span>
+	&lt;/<span style="color:#0550ae">script</span>&gt;
+&lt;/<span style="color:#0550ae">body</span>&gt;
+&lt;/<span style="color:#0550ae">html</span>&gt;
+</code></pre>
+<p>Here&#8217;s what each part does:</p>
+<ul>
+<li>The <code>&lt;link&gt;</code> loads Leaflet&#8217;s CSS.</li>
+<li>The <a href="https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script/type/importmap">import map</a> tells the browser where to load <code>&#39;leaflet&#39;</code> from when your code imports it.</li>
+<li>The <code>div</code> is where the map goes. It needs a height.</li>
+<li>Your code goes in the script with <code>type=&quot;module&quot;</code>. Module scripts run after the page is parsed, so the map <code>div</code> already exists.</li>
+</ul>
+<p>For production, the <a href="/install.html">install page</a> has the same snippets with <a href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity">integrity hashes</a>, which make sure the files from the CDN haven&#8217;t been tampered with.</p>
+<p>Once your code grows, you may want to move it to its own file, like <code>&lt;script type=&quot;module&quot; src=&quot;app.js&quot;&gt;&lt;/script&gt;</code>. Browsers don&#8217;t load module files from pages opened directly from disk, so you&#8217;ll then need to open the page through a local web server, for example by running <code>npx serve</code> or <code>python3 -m http.server</code> in its folder.</p>
+<h4 id="using-a-bundler">Using a bundler</h4>
+<p>If you build your app with a bundler such as <a href="https://vite.dev/">Vite</a>, install Leaflet from npm instead:</p>
+<pre><code class="language-bash"><span style="color:#953800">npm</span> <span style="color:#0a3069">install</span> <span style="color:#0a3069">leaflet@2.0.0-beta.5</span>
+</code></pre>
+<p>Then import Leaflet&#8217;s classes and its CSS in your code. You don&#8217;t need the import map or the <code>&lt;link&gt;</code> then, and the bundler only includes the parts of Leaflet your app uses:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">import</span> {<span style="color:#953800">LeafletMap</span>, <span style="color:#953800">TileLayer</span>} <span style="color:#cf222e">from</span> <span style="color:#0a3069">'leaflet'</span>;
+<span style="color:#cf222e">import</span> <span style="color:#0a3069">'leaflet/styles.css'</span>;
+</code></pre>
+<p>The rest of this guide works the same either way. If you can&#8217;t use modules at all, see the <a href="/install.html">install page</a> for <code>leaflet-global.js</code>, a classic script that puts Leaflet in the global <code>L</code> variable.</p>
+<h3 id="setting-up-the-map">Setting up the map</h3>
+<figure class="example-frame">
+<iframe src='example-basic.html' title='Example map'
+	style='height: 400px;'></iframe>
+<figcaption><a href='example-basic.html'>See this example stand-alone.</a></figcaption>
+</figure><p>Let&#8217;s create a map of the center of London with pretty OpenStreetMap tiles. From here on, the code goes in the module script. First we&#8217;ll initialize the map and set its view to our chosen geographical coordinates and a zoom level:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">const</span> map <span style="color:#0550ae">=</span> <span style="color:#cf222e">new</span> <span style="color:#953800">LeafletMap</span>(<span style="color:#0a3069">'map'</span>).<span style="color:#6639ba">setView</span>([<span style="color:#0550ae">51.505</span>, <span style="color:#0550ae">-0.09</span>], <span style="color:#0550ae">13</span>);
+</code></pre>
+<p>By default (as we didn&#8217;t pass any options when creating the map instance), all mouse and touch interactions on the map are enabled, and it has zoom and attribution controls.</p>
+<p>Note that the <code>setView</code> call also returns the map object &#8212; most Leaflet methods act like this when they don&#8217;t return an explicit value, which allows method chaining.</p>
+<p>Next, we&#8217;ll add a tile layer to add to our map, in this case it&#8217;s a OpenStreetMap tile layer. Creating a tile layer usually involves setting the <a href="/reference.html#tilelayer-url-template">URL template</a> for the tile images, the attribution text, and the maximum zoom level of the layer. OpenStreetMap tiles are fine for programming your Leaflet map, but read the <a href="https://operations.osmfoundation.org/policies/tiles/">Tile Usage Policy</a> of OpenStreetMap if you&#8217;re going to use the tiles in production.</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">new</span> <span style="color:#953800">TileLayer</span>(<span style="color:#0a3069">'https://tile.openstreetmap.org/{z}/{x}/{y}.png'</span>, {
+	<span style="color:#0550ae">maxZoom</span>: <span style="color:#0550ae">19</span>,
+	<span style="color:#0550ae">attribution</span>: <span style="color:#0a3069">'&amp;copy; &lt;a href="https://www.openstreetmap.org/copyright"&gt;OpenStreetMap&lt;/a&gt;'</span>
+}).<span style="color:#6639ba">addTo</span>(map);
+</code></pre>
+<p>That&#8217;s it! You have a working Leaflet map now.</p>
+<p>It&#8217;s worth noting that Leaflet is provider-agnostic, meaning that it doesn&#8217;t enforce a particular choice of providers for tiles. Also, Leaflet doesn&#8217;t even contain a single provider-specific line of code, so you&#8217;re free to use other providers if you need to.</p>
+<p>Whenever using anything based on OpenStreetMap, an <em>attribution</em> is obligatory as per the <a href="https://www.openstreetmap.org/copyright">copyright notice</a>. Most other tile providers (such as <a href="https://docs.mapbox.com/help/how-mapbox-works/attribution/">Mapbox</a> or <a href="https://www.thunderforest.com/terms/">Thunderforest</a>) require an attribution as well. Make sure to give credit where credit is due.</p>
+<h3 id="markers-circles-and-polygons">Markers, circles, and polygons</h3>
+<figure class="example-frame">
+<iframe src='example-overlays.html' title='Example map'
+	style='height: 400px;'></iframe>
+<figcaption><a href='example-overlays.html'>See this example stand-alone.</a></figcaption>
+</figure><p>Besides tile layers, you can easily add other things to your map, including markers, polylines, polygons, circles, and popups. Add the classes you use to the <code>import</code> line at the top of the script:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">import</span> {<span style="color:#953800">LeafletMap</span>, <span style="color:#953800">TileLayer</span>, <span style="color:#953800">Marker</span>, <span style="color:#953800">Circle</span>, <span style="color:#953800">Polygon</span>} <span style="color:#cf222e">from</span> <span style="color:#0a3069">'leaflet'</span>;
+</code></pre>
+<p>Let&#8217;s add a marker:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">const</span> marker <span style="color:#0550ae">=</span> <span style="color:#cf222e">new</span> <span style="color:#953800">Marker</span>([<span style="color:#0550ae">51.5</span>, <span style="color:#0550ae">-0.09</span>]).<span style="color:#6639ba">addTo</span>(map);
+</code></pre>
+<p>Adding a circle is similar, except that you set its radius in meters with the <code>radius</code> option. Options also control how it looks:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">const</span> circle <span style="color:#0550ae">=</span> <span style="color:#cf222e">new</span> <span style="color:#953800">Circle</span>([<span style="color:#0550ae">51.508</span>, <span style="color:#0550ae">-0.11</span>], {
+	<span style="color:#0550ae">color</span>: <span style="color:#0a3069">'red'</span>,
+	<span style="color:#0550ae">fillColor</span>: <span style="color:#0a3069">'#f03'</span>,
+	<span style="color:#0550ae">fillOpacity</span>: <span style="color:#0550ae">0.5</span>,
+	<span style="color:#0550ae">radius</span>: <span style="color:#0550ae">500</span>
+}).<span style="color:#6639ba">addTo</span>(map);
+</code></pre>
+<p>Adding a polygon is as easy:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">const</span> polygon <span style="color:#0550ae">=</span> <span style="color:#cf222e">new</span> <span style="color:#953800">Polygon</span>([
+	[<span style="color:#0550ae">51.509</span>, <span style="color:#0550ae">-0.08</span>],
+	[<span style="color:#0550ae">51.503</span>, <span style="color:#0550ae">-0.06</span>],
+	[<span style="color:#0550ae">51.51</span>, <span style="color:#0550ae">-0.047</span>]
+]).<span style="color:#6639ba">addTo</span>(map);
+</code></pre>
+<h3 id="working-with-popups">Working with popups</h3>
+<figure class="example-frame">
+<iframe src='example.html' title='Example map'
+	style='height: 400px;'></iframe>
+<figcaption><a href='example.html'>See this example stand-alone.</a></figcaption>
+</figure><p>Popups are usually used when you want to attach some information to a particular object on a map. Leaflet has a very handy shortcut for this:</p>
+<pre><code class="language-javascript">marker.<span style="color:#6639ba">bindPopup</span>(<span style="color:#0a3069">"&lt;b&gt;Hello world!&lt;/b&gt;&lt;br&gt;I am a popup."</span>).<span style="color:#6639ba">openPopup</span>();
+circle.<span style="color:#6639ba">bindPopup</span>(<span style="color:#0a3069">"I am a circle."</span>);
+polygon.<span style="color:#6639ba">bindPopup</span>(<span style="color:#0a3069">"I am a polygon."</span>);
+</code></pre>
+<p>Try clicking on our objects. The <code>bindPopup</code> method attaches a popup with the specified HTML content to your marker so the popup appears when you click on the object, and the <code>openPopup</code> method (for markers only) immediately opens the attached popup.</p>
+<p>Note that popup content is rendered as HTML, so don&#8217;t pass untrusted user input to it directly.</p>
+<p>You can also use popups as layers (when you need something more than attaching a popup to an object). This one needs <code>Popup</code> in the imports:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">const</span> popup <span style="color:#0550ae">=</span> <span style="color:#cf222e">new</span> <span style="color:#953800">Popup</span>()
+	.<span style="color:#6639ba">setLatLng</span>([<span style="color:#0550ae">51.513</span>, <span style="color:#0550ae">-0.09</span>])
+	.<span style="color:#6639ba">setContent</span>(<span style="color:#0a3069">"I am a standalone popup."</span>)
+	.<span style="color:#6639ba">openOn</span>(map);
+</code></pre>
+<p>Here we use <code>openOn</code> instead of <code>addTo</code> because it handles automatic closing of a previously opened popup when opening a new one which is good for usability.</p>
+<h3 id="dealing-with-events">Dealing with events</h3>
+<p>Every time something happens in Leaflet, e.g. user clicks on a marker or map zoom changes, the corresponding object sends an event which you can subscribe to with a function. It allows you to react to user interaction:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">function</span> <span style="color:#6639ba">onMapClick</span>(<span style="color:#953800">e</span>) {
+	<span style="color:#6639ba">alert</span>(<span style="color:#0a3069">"You clicked the map at "</span> <span style="color:#0550ae">+</span> e.latlng);
+}
+
+map.<span style="color:#6639ba">on</span>(<span style="color:#0a3069">'click'</span>, onMapClick);
+</code></pre>
+<p>Each object has its own set of events &#8212; see <a href="/reference.html">documentation</a> for details. The first argument of the listener function is an event object &#8212; it contains useful information about the event that happened. For example, map click event object (<code>e</code> in the example above) has <code>latlng</code> property which is a location at which the click occurred.</p>
+<p>Let&#8217;s improve our example by using a popup instead of an alert:</p>
+<pre><code class="language-javascript"><span style="color:#cf222e">const</span> popup <span style="color:#0550ae">=</span> <span style="color:#cf222e">new</span> <span style="color:#953800">Popup</span>();
+
+<span style="color:#cf222e">function</span> <span style="color:#6639ba">onMapClick</span>(<span style="color:#953800">e</span>) {
+	popup
+		.<span style="color:#6639ba">setLatLng</span>(e.latlng)
+		.<span style="color:#6639ba">setContent</span>(<span style="color:#0a3069">"You clicked the map at "</span> <span style="color:#0550ae">+</span> e.latlng.<span style="color:#6639ba">toString</span>())
+		.<span style="color:#6639ba">openOn</span>(map);
+}
+
+map.<span style="color:#6639ba">on</span>(<span style="color:#0a3069">'click'</span>, onMapClick);
+</code></pre>
+<p>Try clicking on the map and you will see the coordinates in a popup. <a target="_blank" href="example.html">View the full example &rarr;</a></p>
+<p>Now you&#8217;ve learned Leaflet basics and can start building map apps straight away! Don&#8217;t forget to take a look at the detailed <a href="/reference.html">documentation</a> or <a href="../../examples.html">other examples</a>.</p>
+
+
+<p class="quiet">Tutorial code is in the public domain (<a href="https://creativecommons.org/publicdomain/zero/1.0/">CC0</a>), free to use without attribution.</p>
+
+	</div>
+</main>
+
+<footer class="container">
+	<div class="footer">
+		<p>&copy; 2010–2026 <a href="https://agafonkin.com">Volodymyr Agafonkin</a>. Maps &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors. <a href="../../blog.html">Blog archive</a>.</p>
+	</div>
+
+	<button id="back-to-top" title="Scroll back to top">
+		<svg viewBox="0 0 16 16">
+			<path d="M7.3,3.3c0.4-0.4,1-0.4,1.4,0l6,6c0.4,0.4,0.4,1,0,1.4s-1,0.4-1.4,0L8,5.4l-5.3,5.3c-0.4,0.4-1,0.4-1.4,0s-0.4-1,0-1.4L7.3,3.3L7.3,3.3z"/>
+		</svg>
+	</button>
+</footer>
+
+<template id="dialog-template"><dialog id="dialog" tabindex="-1" aria-label="Leaflet stands with Ukraine">
+	<div class="container">
+		<form method="dialog"><button class="close-dialog" aria-label="Close">&times;</button></form>
+
+		<h1><img src="../../docs/images/logo-ua.svg" alt="Leaflet" width="300" height="80" /></h1>
+
+		<p>Leaflet was created in 2010 by <a href="https://agafonkin.com">Volodymyr Agafonkin</a>, a Ukrainian living in Kyiv.</p>
+
+		<p>Russia’s full-scale invasion of Ukraine began in February 2022 and is still going. Russian troops have killed tens of thousands of civilians and committed mass war crimes. Missiles and drones hit Kyiv and other Ukrainian cities day and night.</p>
+
+		<p>Leaflet is used for <a href="https://ukraine.bellingcat.com/">documenting Russia’s war crimes</a>, <a href="https://deepstatemap.live/">tracking the front line</a> and <a href="https://ukraine.servicesadvisor.net/">finding humanitarian aid</a>. The future of Ukraine is the future of Leaflet.</p>
+
+		<p>If you’d like to help, donate to <a href="https://savelife.in.ua/en/">Come Back Alive</a> or another charity listed on <a href="https://stand-with-ukraine.pp.ua">StandWithUkraine</a>, and keep asking your government to support Ukraine and pressure Russia. Just don’t be silent.</p>
+
+		<p>Yours truly,<br>
+		Leaflet maintainers</p>
+
+		<form method="dialog"><button class="continue-dialog">Continue</button></form>
+	</div>
+</dialog>
+</template>
+<script src="../../docs/js/site.js"></script>
+</body>
+</html>
